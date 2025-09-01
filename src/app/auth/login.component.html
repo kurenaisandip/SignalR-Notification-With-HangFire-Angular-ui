@@ -1,0 +1,25 @@
+<div class="login-card">
+  <h2>Sign in</h2>
+  <form [formGroup]="form" (ngSubmit)="submit()" class="form">
+    <div class="row">
+      <label>Username</label>
+      <input type="text" formControlName="username" />
+    </div>
+    <div class="row">
+      <label>Password</label>
+      <input type="password" formControlName="password" />
+    </div>
+    <div class="row">
+      <label>Role</label>
+      <select formControlName="role">
+        <option *ngFor="let r of roles" [value]="r">{{ r }}</option>
+      </select>
+    </div>
+    <div class="actions">
+      <button type="submit" [disabled]="loading">Login</button>
+    </div>
+    <div class="error" *ngIf="error">{{ error }}</div>
+  </form>
+</div>
+
+

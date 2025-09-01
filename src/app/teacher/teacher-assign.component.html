@@ -1,0 +1,36 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="form">
+  <div class="row">
+    <label>Class ID</label>
+    <input type="number" formControlName="classId" />
+  </div>
+  <div class="row">
+    <label>Subject ID</label>
+    <input type="number" formControlName="subjectId" />
+  </div>
+  <div class="row">
+    <label>Title</label>
+    <input type="text" formControlName="title" />
+  </div>
+  <div class="row">
+    <label>Description</label>
+    <textarea formControlName="description" rows="3"></textarea>
+  </div>
+  <div class="row">
+    <label>Due Date (UTC)</label>
+    <input type="datetime-local" formControlName="dueDateUtc" />
+  </div>
+  <div class="actions">
+    <button type="submit" [disabled]="submitting">Create Assignment</button>
+  </div>
+</form>
+
+<div *ngIf="lastResult" class="result" [class.ok]="lastResult.success" [class.err]="!lastResult.success">
+  <ng-container *ngIf="lastResult.success; else errorTpl">
+    Assignment processed successfully (ID: {{ lastResult.assignmentId }}).
+  </ng-container>
+  <ng-template #errorTpl>
+    Failed to process assignment: {{ lastResult.error || 'Unknown error' }}
+  </ng-template>
+</div>
+
+

@@ -1,0 +1,11 @@
+.form { display: grid; gap: 12px; max-width: 520px; }
+.row { display: grid; gap: 6px; }
+input, textarea { padding: 8px; border: 1px solid #ccc; border-radius: 6px; }
+.actions { margin-top: 8px; }
+button { padding: 8px 12px; border: none; background: #1976d2; color: white; border-radius: 6px; cursor: pointer; }
+button[disabled] { opacity: 0.6; cursor: not-allowed; }
+.result { margin-top: 12px; padding: 10px; border-radius: 6px; }
+.result.ok { background: #e6ffed; color: #127d3e; }
+.result.err { background: #ffeaea; color: #a12424; }
+
+
